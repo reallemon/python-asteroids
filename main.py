@@ -33,6 +33,10 @@ def main():
             if asteroid.is_colliding_with(player):
                 print("Game Over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.is_colliding_with(shot):
+                    asteroid.kill()
+                    shot.kill()
         for item in drawable:
             item.draw(screen)
         pygame.display.flip()
