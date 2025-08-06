@@ -1,4 +1,5 @@
 import pygame
+import sys
 from constants import *
 from player import Player
 from asteroid import Asteroid
@@ -25,6 +26,10 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
+        for asteroid in asteroids:
+            if asteroid.is_colliding_with(player):
+                print("Game Over!")
+                sys.exit()
         for item in drawable:
             item.draw(screen)
         pygame.display.flip()
